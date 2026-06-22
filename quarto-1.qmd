@@ -1,0 +1,52 @@
+---
+title: "Quarto 1"
+author: Imre Huss
+format: html
+---
+
+```{r}
+#| echo: false
+#| message: false
+library(tidyverse)
+library(palmerpenguins)
+```
+
+```{r}
+#| echo: false
+#| message: false
+library(tidyverse)
+library(palmerpenguins)
+
+penguins %>%
+  drop_na() %>%
+  ggplot(aes(bill_length_mm, bill_depth_mm)) +
+  geom_point(
+    aes(color = species),
+    size = 3,
+    alpha = 0.8
+  ) +
+  geom_density_2d(
+    aes(color = species),
+    linewidth = 0.8
+  ) +
+  scale_color_manual(
+    values = c(
+      "#3B82F6",
+      "#EF4444",
+      "#10B981"
+    )
+  ) +
+  labs(
+    title = "Penguin Species Occupy Distinct Morphological Niches",
+    subtitle = "Bill length and depth clearly separate Adelie, Chinstrap, and Gentoo penguins",
+    x = "Bill Length (mm)",
+    y = "Bill Depth (mm)",
+    color = "Species"
+  ) +
+  theme_minimal(base_size = 15) +
+  theme(
+    plot.title = element_text(face = "bold", size = 24),
+    legend.position = "top",
+    panel.grid.minor = element_blank()
+  )
+```
